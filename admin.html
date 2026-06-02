@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Tokyo Sexwale</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%231B2A4A'/%3E%3Ctext x='12' y='17' text-anchor='middle' font-family='Georgia' font-size='14' font-style='italic' font-weight='700' fill='%23C8A84E'%3ETS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin-header { padding:2rem 0 1rem; }
+  .admin-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.25rem; margin-bottom:2.5rem; }
+  .admin-stat { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; text-align:center; }
+  .admin-stat .label { font-size:0.82rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; margin-bottom:0.5rem; }
+  .admin-stat .value { font-size:2rem; font-weight:700; color:var(--text); font-family:var(--font-display); }
+  .admin-stat.accent .value { color:var(--accent); }
+
+  .admin-table-wrap { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow-x:auto; }
+  .admin-table { width:100%; border-collapse:collapse; min-width:700px; }
+  .admin-table thead { background:var(--navy); color:#fff; }
+  [data-theme="dark"] .admin-table thead { background:rgba(200,168,78,0.12); color:var(--text); }
+  .admin-table th { padding:12px 16px; text-align:left; font-size:0.82rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; }
+  .admin-table td { padding:12px 16px; border-top:1px solid var(--border); font-size:0.9rem; vertical-align:middle; }
+  .admin-table tbody tr:hover { background:rgba(200,168,78,0.04); }
+
+  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; text-transform:capitalize; }
+  .badge-pending { background:rgba(234,179,8,0.15); color:#b45309; }
+  .badge-confirmed { background:rgba(34,197,94,0.15); color:#15803d; }
+  .badge-cancelled { background:rgba(239,68,68,0.15); color:#dc2626; }
+  [data-theme="dark"] .badge-pending { background:rgba(234,179,8,0.2); color:#fbbf24; }
+  [data-theme="dark"] .badge-confirmed { background:rgba(34,197,94,0.2); color:#4ade80; }
+  [data-theme="dark"] .badge-cancelled { background:rgba(239,68,68,0.2); color:#f87171; }
+
+  .admin-actions { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .admin-actions .btn { font-size:0.82rem; padding:8px 16px; }
+
+  @media (max-width:600px) {
+    .admin-stats { grid-template-columns:repeat(2,1fr); }
+    .admin-stat .value { font-size:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav"><div class="nav-inner">
+  <a href="index.html" class="nav-brand"><div class="nav-brand-icon">TS</div><div class="nav-brand-text">Tokyo <span>Sexwale</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="legacy.html">Legacy</a></li><li><a href="business.html">Business</a></li><li><a href="speaking.html">Speaking</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+    <a href="speaking.html" class="btn btn-primary" style="padding:8px 20px;font-size:0.82rem;">Book Speaking</a>
+    <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</div></nav>
+<div class="nav-mobile"><a href="index.html">Home</a><a href="about.html">About</a><a href="legacy.html">Legacy</a><a href="business.html">Business</a><a href="speaking.html">Speaking</a><a href="contact.html">Contact</a></div>
+
+<!-- Admin Content -->
+<section class="section" style="padding-top:120px;">
+  <div class="container">
+    <div class="admin-header">
+      <p class="kicker">Administration</p>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.5rem);color:var(--text);">Booking Dashboard</h1>
+      <p class="body-lg" style="margin-top:0.5rem;color:var(--text-muted);">Manage speaking engagement requests. Update statuses and track bookings.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+      <div class="admin-stat accent">
+        <div class="label">Total Bookings</div>
+        <div class="value">0</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">Pending</div>
+        <div class="value">0</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">Confirmed</div>
+        <div class="value">0</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">Cancelled</div>
+        <div class="value">0</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="admin-actions">
+      <button class="btn btn-outline" onclick="clearBookings()" style="font-size:0.82rem;padding:8px 16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Clear All
+      </button>
+      <button class="btn btn-outline" onclick="loadDemoData()" style="font-size:0.82rem;padding:8px 16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px;"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        Load Demo Data
+      </button>
+      <a href="speaking.html" class="btn btn-primary" style="font-size:0.82rem;padding:8px 16px;">View Booking Form</a>
+    </div>
+
+    <!-- Table -->
+    <div class="admin-table-wrap" id="bookingsTable">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Organisation</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody">
+          <tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--text-muted);">No bookings yet. Submit a booking request or load demo data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" style="margin-top:4rem;"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Tokyo Sexwale. All rights reserved.</span><span style="color:var(--text-muted);font-size:0.8rem;">Admin Dashboard</span></div></div></footer>
+
+<script src="js/main.js"></script>
+<script>
+function clearBookings() {
+  if (confirm('Clear all booking data? This cannot be undone.')) {
+    localStorage.removeItem('ts-bookings');
+    renderBookings();
+  }
+}
+function loadDemoData() {
+  localStorage.removeItem('ts-bookings');
+  renderBookings();
+}
+</script>
+</body>
+</html>
